@@ -4,7 +4,7 @@
   const clone=x=>JSON.parse(JSON.stringify(x));
   const text=(x,max=4000)=>typeof x==='string'?x.slice(0,max):'';
   const safeLink=x=>typeof x==='string'&&(/^(?:[a-z0-9-]+\.html(?:#[a-z0-9-]+)?|https:\/\/[^\s]+)$/i.test(x))?x:'';
-  const asset=x=>typeof x==='string'&&(/^(?:assets\/[a-z0-9_./-]+|data:(?:image\/(?:jpeg|png|webp)|application\/pdf);base64,[a-z0-9+/=]+)$/i.test(x))&&!x.includes('../')?x:'';
+  const asset=x=>typeof x==='string'&&(/^(?:(?:assets\/[a-z0-9_./-]+|[a-z0-9_.-]+\.(?:jpe?g|png|webp|pdf))|data:(?:image\/(?:jpeg|png|webp)|application\/pdf);base64,[a-z0-9+/=]+)$/i.test(x))&&!x.includes('../')?x:'';
   const imgSrc=x=>asset(x)&&!x.startsWith('data:application/pdf')&&!x.match(/\.pdf$/i)?x:'';
   const defaults=()=>clone(window.PORTFOLIO_DATA);
   const validate=o=>{

@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     "availability": "1 February – 23 July 2027",
     "email": "deivamalar1117@gmail.com",
     "linkedin": "https://www.linkedin.com/in/deiva-malar-a14911428/",
-    "photo": "assets/deiva-portrait.jpg",
+    "photo": "deiva-portrait.jpg",
     "skills": [
       {
         "title": "Programming",
@@ -61,7 +61,7 @@ window.PORTFOLIO_DATA = {
       "category": "Final-year project · 2026",
       "description": "An affordable edge-AI monitoring prototype designed to detect potential monitor lizard intrusions and notify fish farmers via Telegram.",
       "tags": "ESP32-CAM, Edge Impulse FOMO, PIR sensor, Telegram",
-      "image": "assets/miniature-pond.png",
+      "image": "miniature-pond.png",
       "link": "fyp.html",
       "visible": true
     },
@@ -71,7 +71,7 @@ window.PORTFOLIO_DATA = {
       "category": "Technology Design Project · Group project",
       "description": "An Arduino-based traffic intersection prototype using vehicle detection, adaptive sequencing, LCD messages and pedestrian crossing alerts.",
       "tags": "Arduino, IR sensors, Proteus, 74HC595",
-      "image": "assets/traffic-final.jpeg",
+      "image": "traffic-final.jpeg",
       "link": "traffic-light.html",
       "visible": true
     },
@@ -101,7 +101,7 @@ window.PORTFOLIO_DATA = {
       "category": "Control systems · 2025 · Group project",
       "description": "PI and PID controller simulation in GNU Octave, comparing step response, overshoot, rise time, settling time and stability.",
       "tags": "GNU Octave, PI/PID, Simulation",
-      "image": "assets/pid-derivative.png",
+      "image": "pid-derivative.png",
       "link": "pid.html",
       "visible": true
     },
@@ -111,7 +111,7 @@ window.PORTFOLIO_DATA = {
       "category": "Computer-Aided Design · June 2025 · Group project",
       "description": "Designed a ceiling-mounted motion-activated lighting sensor concept, including a 3D model and dimensioned top, front and side views.",
       "tags": "AutoCAD, 3D modelling, Technical drawing",
-      "image": "assets/cad-model.png",
+      "image": "cad-model.png",
       "link": "motion-sensor-cad.html",
       "visible": true
     },
@@ -121,7 +121,7 @@ window.PORTFOLIO_DATA = {
       "category": "Computer architecture · Individual assignment",
       "description": "Research assignment examining processor, memory, storage, display, wireless connectivity and battery specifications for a commercial tablet.",
       "tags": "CPU, Memory & storage, Connectivity",
-      "image": "assets/tablet-image.jpeg",
+      "image": "tablet-image.jpeg",
       "link": "tablet-architecture.html",
       "visible": true
     }
@@ -131,24 +131,24 @@ window.PORTFOLIO_DATA = {
       "title": "Gold Award",
       "issuer": "Virtual Research Showcase (ViReS 2026)",
       "date": "20 November 2026",
-      "file": "assets/certificates/vires-gold.pdf",
-      "preview": "assets/certificates/vires-gold.jpg",
+      "file": "vires-gold.pdf",
+      "preview": "vires-gold.jpg",
       "filename": "vires-gold.pdf"
     },
     {
       "title": "Special Award · Undergraduate Division",
       "issuer": "Virtual Research Showcase (ViReS 2026)",
       "date": "20 November 2026",
-      "file": "assets/certificates/vires-special.pdf",
-      "preview": "assets/certificates/vires-special.jpg",
+      "file": "vires-special.pdf",
+      "preview": "vires-special.jpg",
       "filename": "vires-special.pdf"
     },
     {
       "title": "Silver Award · Young Inventor (Science)",
       "issuer": "MyNICC 2026",
       "date": "18 October – 18 December 2026",
-      "file": "assets/certificates/mynicc-silver.pdf",
-      "preview": "assets/certificates/mynicc-silver.jpg",
+      "file": "mynicc-silver.pdf",
+      "preview": "mynicc-silver.jpg",
       "filename": "mynicc-silver.pdf"
     }
   ]
