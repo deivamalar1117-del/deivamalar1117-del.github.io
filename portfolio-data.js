@@ -76,12 +76,22 @@ window.PORTFOLIO_DATA = {
       "visible": true
     },
     {
+      "id": "smart-fun-run",
+      "title": "Smart Fun Run",
+      "category": "IoT project · 2026",
+      "description": "Environmental and safety monitoring using ESP32, emergency SOS alerts, Flask and a Streamlit dashboard with map-based tracking.",
+      "tags": "ESP32, Flask, Streamlit, Leaflet",
+      "image": "",
+      "link": "smart-fun-run.html",
+      "visible": false
+    },
+    {
       "id": "environment-safety",
-      "title": "Environment and Safety Monitoring System — Smart Fun Run",
-      "category": "POPBL · IoT & Embedded Systems · 2025/2026",
-      "description": "ESP32-based environmental sensing and SOS monitoring using DHT22, Wi-Fi and ThingSpeak telemetry, with a Flask/Streamlit and Leaflet dashboard design for event safety.",
-      "tags": "ESP32, DHT22, Arduino IDE, C++, ThingSpeak, IoT, Hardware Interrupts, Sensor Integration, Wi-Fi Communication, API Integration, Embedded Programming, Flask, Streamlit, Leaflet, JSON, HTTP, Mutex locks",
-      "image": "fun-run-hardware.png",
+      "title": "Environment and Safety Monitoring System",
+      "category": "IoT systems /2026",
+      "description": "ESP32-based temperature and humidity monitoring with an emergency SOS button, Wi-Fi recovery and cloud telemetry for a smart mine concept.",
+      "tags": "ESP32, DHT22, Arduino IDE, C++, ThingSpeak, IoT, Hardware Interrupts, Sensor Integration, Wi-Fi Communication, API Integration, Embedded Programming, Flask, Streamlit, Leaflet",
+      "image": "",
       "link": "environment-safety.html",
       "visible": true
     },
