@@ -44,6 +44,11 @@ body{background:var(--light)}
 @media(max-width:360px){.appearance summary{font-size:.68rem}.nav .brand{max-width:143px;line-height:1.15}.nav-tools{margin-left:auto}.brand-mark{flex:none}.menu{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){.studio-orb,.typing-cursor,.floating-tech,.studio-explorer.ready,.panel-content{animation:none!important}.typing-cursor{display:none}}
 @media print{.appearance,.nav-tools{display:none!important}}
+[data-theme="dark"] .dark .btn.outline {
+    background: transparent;
+    color: #E6F5F1;
+    border-color: #A7E9D9;
+}
 .footer a[href^="editor.html"] {
     display: none !important;
 }
