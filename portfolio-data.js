@@ -78,10 +78,10 @@ window.PORTFOLIO_DATA = {
     {
       "id": "smart-fun-run",
       "title": "Smart Fun Run",
-      "category": "IoT project · 2026",
-      "description": "Environmental and safety monitoring using ESP32, emergency SOS alerts, Flask and a Streamlit dashboard with map-based tracking.",
-      "tags": "ESP32, Flask, Streamlit, Leaflet",
-      "image": "",
+      "category": "POPBL · Group project · 2025/2026",
+      "description": "Connected checkpoint monitoring using ESP32, DHT22 and an SOS button, with Flask middleware and Streamlit/Leaflet visualisation.",
+      "tags": "ESP32, DHT22, Flask, Streamlit, Leaflet",
+      "image": "fun-run-hardware.png",
       "link": "smart-fun-run.html",
       "visible": true
     },
