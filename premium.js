@@ -1,10 +1,6 @@
 (() => {
  'use strict';
  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
- const root=document.documentElement, toggle=$('.theme-toggle');
- let theme='light';try{theme=localStorage.getItem('deiva.theme')||'light'}catch{}
- const setTheme=t=>{root.dataset.theme=t;if(toggle){toggle.textContent=t==='dark'?'☀':'◐';toggle.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');toggle.title=toggle.getAttribute('aria-label')}};
- setTheme(document.body.hasAttribute('data-editor')?'light':theme==='dark'?'dark':'light');toggle?.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('deiva.theme',t)}catch{}});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const specialty=$('#specialty');
  if(specialty&&!reduced){let i=0;const labels=['Embedded systems · IoT · Edge AI','Electronics · Testing · Prototyping','Connected devices · Practical engineering'];setInterval(()=>{if(!document.hidden){i=(i+1)%labels.length;specialty.textContent=labels[i]}},3200)}

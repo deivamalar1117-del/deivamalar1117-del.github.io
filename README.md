@@ -1,12 +1,15 @@
-# Deivamalar Sivakumar — Engineering portfolio
+# Deivamalar Sivakumar — Bright Engineering Portfolio
 
-Upload the extracted files directly into the **root** of the existing GitHub Pages repository (main branch). Keep the filenames exactly as supplied. No need to delete existing files. After committing, wait for Pages to finish deploying and refresh with Ctrl+F5.
+This is the complete updated website. Extract the ZIP and upload the **files inside it**, not the ZIP or containing folder, to the root of your existing GitHub Pages repository on the main branch. Allow GitHub to replace same-name files. Commit changes, wait for Pages deployment to succeed, then open:
 
-Homepage: https://deivamalar1117-del.github.io/
-Editor: editor.html — save a local draft, use Preview draft to check it, then Download website data and upload the exported portfolio-data.js to replace the published data. The editor cannot directly publish to GitHub.
+https://deivamalar1117-del.github.io/index.html?v=studio-3
 
-The included resume PDF is a public-facing one-page summary generated from your existing portfolio profile; please verify it before publishing. Replace the supplied PDF with your preferred resume using the same filename if needed. The internship passport is a printable portfolio-based profile, rather than the earlier separate internship passport file.
+The refreshed homepage is bright mint and white, and there is a labelled **Brightness** menu in the header with Bright light, Soft light and Dark options. The new files light-studio.css and light-studio.js must be present at the repository root, alongside index.html.
 
-The portfolio includes six projects by default. The old Smart Fun Run page redirects to the combined Environment and Safety Monitoring System. Old draft/backup data is normalized to prevent duplicate projects.
+Select a project, then choose its evidence tabs. Click thumbnails to change the displayed photo, click the large photo to enlarge it, or open its original case study. The Smart Fun Run and Environment & Safety Monitoring projects are merged. The YouTube video links have been removed.
 
-This package was checked for missing local assets and invalid JavaScript syntax; legacy draft normalization was also tested. Live browser/visual testing and deployment must be verified on your GitHub site.
+Portfolio editor: editor.html. Changes saved as drafts are only in the local browser. To publish edits, use Download website data and upload the resulting portfolio-data.js to replace the existing one. Keep backups if needed.
+
+The resume PDF is a public-facing summary; review it before sharing. It may be replaced using the same filename.
+
+Checks: all local HTML and explorer evidence references, JavaScript syntax, brightness menu and explorer interactions in a DOM simulation, and six-project normalization with the old draft and backup. A real-browser visual/deployment check remains necessary.
