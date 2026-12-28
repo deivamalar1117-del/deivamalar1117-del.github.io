@@ -44,11 +44,23 @@ body{background:var(--light)}
 @media(max-width:360px){.appearance summary{font-size:.68rem}.nav .brand{max-width:143px;line-height:1.15}.nav-tools{margin-left:auto}.brand-mark{flex:none}.menu{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){.studio-orb,.typing-cursor,.floating-tech,.studio-explorer.ready,.panel-content{animation:none!important}.typing-cursor{display:none}}
 @media print{.appearance,.nav-tools{display:none!important}}
-[data-theme="dark"] .dark .btn.outline {
-    background: transparent;
-    color: #E6F5F1;
-    border-color: #A7E9D9;
+
+/* CTA contrast fix for both light and dark themes. */
+html .cta-band .actions a.btn.outline {
+  background: #f7fffc !important;
+  color: #104e48 !important;
+  border: 1px solid #9ecfc3 !important;
 }
-.footer a[href^="editor.html"] {
-    display: none !important;
+html[data-theme="dark"] .cta-band .actions a.btn.outline {
+  background: #173d40 !important;
+  color: #f2fffb !important;
+  border: 1px solid #a7e9d9 !important;
+}
+html[data-theme="dark"] .cta-band .actions a.btn:not(.outline) {
+  background: #a7e9d9 !important;
+  color: #0b302e !important;
+}
+html[data-theme="dark"] .cta-band .actions a.btn.outline:hover {
+  background: #245456 !important;
+  color: #ffffff !important;
 }
