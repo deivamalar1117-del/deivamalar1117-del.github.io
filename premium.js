@@ -1,0 +1,37 @@
+(() => {
+ 'use strict';
+ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const root=document.documentElement, toggle=$('.theme-toggle');
+ let theme='light';try{theme=localStorage.getItem('deiva.theme')||'light'}catch{}
+ const setTheme=t=>{root.dataset.theme=t;if(toggle){toggle.textContent=t==='dark'?'☀':'◐';toggle.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');toggle.title=toggle.getAttribute('aria-label')}};
+ setTheme(document.body.hasAttribute('data-editor')?'light':theme==='dark'?'dark':'light');toggle?.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('deiva.theme',t)}catch{}});
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const specialty=$('#specialty');
+ if(specialty&&!reduced){let i=0;const labels=['Embedded systems · IoT · Edge AI','Electronics · Testing · Prototyping','Connected devices · Practical engineering'];setInterval(()=>{if(!document.hidden){i=(i+1)%labels.length;specialty.textContent=labels[i]}},3200)}
+ if(!reduced&&'IntersectionObserver' in window){const stats=$$('.stats strong');const obs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const el=e.target,original=el.textContent,n=Number(original);if(Number.isFinite(n)&&n>=0){const decimal=original.includes('.')?2:0,t=performance.now();function tick(now){const p=Math.min(1,(now-t)/800);el.textContent=p===1?original:(n*(1-Math.pow(1-p,3))).toFixed(decimal);if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}obs.unobserve(el)}},{threshold:.6});stats.forEach(n=>obs.observe(n))}
+ const filters=$('.filter-group'), search=$('#project-search');
+ if(filters&&search){
+  const groups={all:'All projects',ai:'Applied AI',embedded:'Embedded',iot:'Connected systems',control:'Control & testing',design:'CAD & architecture'};
+  const ids={ai:['fyp'],embedded:['fyp','traffic-light','environment-safety'],iot:['fyp','environment-safety'],control:['pid','traffic-light','fyp'],design:['motion-sensor-cad','tablet-architecture']};
+  const params=new URLSearchParams(location.search);let active=Object.hasOwn(groups,params.get('filter'))?params.get('filter'):'all';
+  const cards=$$('article.feature,.other-projects > article');
+  const dynamic=(card)=>{const h=card.querySelector('a[href]')?.getAttribute('href')||'';return h.split(/[?#]/)[0].replace(/\.html$/,'')};
+  function apply(){const q=search.value.toLowerCase().trim();let count=0;for(const card of cards){const show=(active==='all'||ids[active]?.includes(dynamic(card)))&&(!q||card.textContent.toLowerCase().includes(q));card.hidden=!show;if(show)count++}$$('button',filters).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===active)));$('#project-count').textContent=count+' '+(count===1?'project':'projects')+' shown'+(count?'':' — try another filter or search term');}
+  for(const [id,label] of Object.entries(groups)){const b=document.createElement('button');b.type='button';b.dataset.filter=id;b.textContent=label;b.addEventListener('click',()=>{active=id;apply()});filters.append(b)}
+  search.addEventListener('input',apply);apply();
+ }
+ const hero=$('.case-hero');
+ if(hero){const labels={fyp:{fieldwork:'Fieldwork',hardware:'Hardware',software:'Software',statistics:'Statistics',testing:'Testing'},'environment-safety':{hardware:'Hardware',architecture:'Architecture',software:'Software'}};const key=location.pathname.split('/').pop().replace('.html','');const sections=$$('main > section.section').filter(s=>s.id&&$('h2',s));const nav=document.createElement('nav');nav.className='case-nav';nav.setAttribute('aria-label','Case study sections');const row=document.createElement('div');row.className='wrap case-tabs';const overview=document.createElement('a');overview.href='#'+hero.id;overview.textContent='Overview';row.append(overview);
+  for(const s of sections){const a=document.createElement('a');a.href='#'+s.id;a.textContent=labels[key]?.[s.id]||$('h2',s).textContent.replace(/\.$/,'');row.append(a)}nav.append(row);hero.after(nav);
+  function mark(){let active=hero.id;for(const s of sections)if(s.getBoundingClientRect().top<180)active=s.id;$$('a',row).forEach(a=>{const selected=a.hash==='#'+active;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}window.addEventListener('scroll',mark,{passive:true});mark()
+ }
+ // Display full evidence photos via the existing accessible dialog when one is available.
+ for(const b of $$('.project-visual img,.feature-visual img')){const dialog=$('.lightbox');if(!dialog)continue;b.tabIndex=0;b.setAttribute('role','button');b.setAttribute('aria-label','Enlarge '+b.alt);b.style.cursor='zoom-in';const open=()=>{const img=$('img',dialog);img.src=b.src;img.alt=b.alt;$('p',dialog).textContent=b.alt;dialog.showModal()};b.addEventListener('click',open);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})}
+ $('.copy-link')?.addEventListener('click',async()=>{const url='https://deivamalar1117-del.github.io/';const status=$('.copy-status');try{await navigator.clipboard.writeText(url);status.textContent='Link copied.'}catch{const el=document.createElement('input');el.value=url;el.readOnly=true;status.replaceChildren(el);el.select()}});
+ const activeData=window.Portfolio?(new URLSearchParams(location.search).get('draft')==='1'?(Portfolio.draft()||Portfolio.defaults()):Portfolio.defaults()):null;
+ const awards=$('.recognition-grid');
+ if(awards&&activeData){awards.replaceChildren();for(const c of activeData.certificates.slice(0,3)){if(!c.title)continue;const a=document.createElement(c.file?'a':'article');if(c.file){a.href=Portfolio.dataUrlFile(c.file);a.target='_blank';a.rel='noopener'}const meta=document.createElement('span');meta.textContent=c.issuer;const strong=document.createElement('strong');strong.textContent=c.title;a.append(meta,strong);if(c.preview){const image=document.createElement('img');image.src=c.preview;image.alt=c.title+' certificate';image.loading='lazy';a.append(image)}awards.append(a)}}
+ const runFlow=$('#run-flow');if(runFlow){let timer;const steps=$$('.flow-sequence .step'),status=$('#flow-status');runFlow.addEventListener('click',()=>{clearTimeout(timer);let i=0;runFlow.disabled=true;const next=()=>{steps.forEach((step,k)=>step.classList.toggle('flow-active',k===i));if(i>=steps.length){runFlow.disabled=false;status.textContent='Sequence complete. A Telegram alert is sent only for a confirmed predator.';return}status.textContent=steps[i].querySelector('strong').textContent+' — '+steps[i].querySelector('p').textContent;i++;timer=setTimeout(next,reduced?600:1500)};next()})}
+ const passport=$('#passport-projects');
+ if(passport&&window.Portfolio){const d=new URLSearchParams(location.search).get('draft')==='1'?(Portfolio.draft()||Portfolio.defaults()):Portfolio.defaults();$$('[data-passport]').forEach(n=>n.textContent=d.profile[n.dataset.passport]||'');$('[data-passport-photo]').src=d.profile.photo;const list=d.projects.filter(x=>x.visible);$('[data-passport-count]').textContent=list.length;list.forEach(x=>{const a=document.createElement('a');if(x.link)a.href=x.link+((new URLSearchParams(location.search).get('draft')==='1'&&x.link.match(/^[a-z0-9-]+\.html$/i))?'?draft=1':'');a.textContent=x.title;passport.append(a)});$('.print-passport').addEventListener('click',()=>window.print())}
+})();

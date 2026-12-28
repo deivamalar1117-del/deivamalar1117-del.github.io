@@ -5,6 +5,7 @@
   const text=(x,max=4000)=>typeof x==='string'?x.slice(0,max):'';
   const safeLink=x=>typeof x==='string'&&(/^(?:[a-z0-9-]+\.html(?:#[a-z0-9-]+)?|https:\/\/[^\s]+)$/i.test(x))?x:'';
   const asset=x=>typeof x==='string'&&(/^(?:(?:assets\/[a-z0-9_./-]+|[a-z0-9_.-]+\.(?:jpe?g|png|webp|pdf))|data:(?:image\/(?:jpeg|png|webp)|application\/pdf);base64,[a-z0-9+/=]+)$/i.test(x))&&!x.includes('../')?x:'';
+  const normalizeAsset=x=>typeof x==='string'?x.replace(/^assets\/(?:certificates\/)?/,''):x;
   const imgSrc=x=>asset(x)&&!x.startsWith('data:application/pdf')&&!x.match(/\.pdf$/i)?x:'';
   const mergedProject = {"id": "environment-safety", "title": "Environment and Safety Monitoring System — Smart Fun Run", "category": "POPBL · IoT & Embedded Systems · 2025/2026", "description": "ESP32-based environmental sensing and SOS monitoring using DHT22, Wi-Fi and ThingSpeak telemetry, with a Flask/Streamlit and Leaflet dashboard design for event safety.", "tags": "ESP32, DHT22, Arduino IDE, C++, ThingSpeak, IoT, Hardware Interrupts, Sensor Integration, Wi-Fi Communication, API Integration, Embedded Programming, Flask, Streamlit, Leaflet, JSON, HTTP, Mutex locks", "image": "fun-run-hardware.png", "link": "environment-safety.html", "visible": true};
   function reconcile(p) {
@@ -26,12 +27,12 @@
     if(!o||o.schemaVersion!==1||!o.profile||!Array.isArray(o.projects)||!Array.isArray(o.certificates))throw Error('This is not a valid portfolio backup.');
     const d=defaults(),p={};
     for(const k of Object.keys(d.profile))if(k!=='skills')p[k]=text(o.profile[k],k==='photo'?6000000:4000);
-    p.photo=imgSrc(p.photo)||d.profile.photo;p.linkedin=safeLink(p.linkedin)&&p.linkedin.startsWith('https://')?p.linkedin:'';
+    p.photo=imgSrc(normalizeAsset(p.photo))||d.profile.photo;p.linkedin=safeLink(p.linkedin)&&p.linkedin.startsWith('https://')?p.linkedin:'';
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email))throw Error('Enter a valid email address.');
     p.skills=(Array.isArray(o.profile.skills)?o.profile.skills:[]).slice(0,50).map(s=>({title:text(s?.title,150),description:text(s?.description)}));
     const ids=new Set();
-    const projects=o.projects.slice(0,80).map((a,i)=>{let id=text(a?.id,100).replace(/[^a-z0-9-]/gi,'');if(!id||ids.has(id))id='custom-'+i+'-'+Date.now();ids.add(id);return {id,title:text(a?.title,250),category:text(a?.category,250),description:text(a?.description),tags:text(a?.tags,500),image:imgSrc(a?.image)||'',link:safeLink(a?.link),visible:a?.visible!==false}});
-    const certificates=o.certificates.slice(0,80).map(a=>({title:text(a?.title,250),issuer:text(a?.issuer,250),date:text(a?.date,150),file:asset(a?.file),preview:imgSrc(a?.preview),filename:text(a?.filename,150).replace(/[^a-z0-9_.-]/gi,'-')}));
+    const projects=o.projects.slice(0,80).map((a,i)=>{let id=text(a?.id,100).replace(/[^a-z0-9-]/gi,'');if(!id||ids.has(id))id='custom-'+i+'-'+Date.now();ids.add(id);return {id,title:text(a?.title,250),category:text(a?.category,250),description:text(a?.description),tags:text(a?.tags,500),image:imgSrc(normalizeAsset(a?.image))||'',link:safeLink(a?.link),visible:a?.visible!==false}});
+    const certificates=o.certificates.slice(0,80).map(a=>({title:text(a?.title,250),issuer:text(a?.issuer,250),date:text(a?.date,150),file:asset(normalizeAsset(a?.file)),preview:imgSrc(normalizeAsset(a?.preview)),filename:text(a?.filename,150).replace(/[^a-z0-9_.-]/gi,'-')}));
     return {schemaVersion:1,profile:p,projects:reconcile(projects),certificates};
   };
   function draft(){try{const s=localStorage.getItem(KEY);return s?validate(JSON.parse(s)):null}catch{return null}}
