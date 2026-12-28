@@ -61,7 +61,7 @@ window.PORTFOLIO_DATA = {
       "category": "Final-year project · 2026",
       "description": "An affordable edge-AI monitoring prototype designed to detect potential monitor lizard intrusions and notify fish farmers via Telegram.",
       "tags": "ESP32-CAM, Edge Impulse FOMO, PIR sensor, Telegram",
-      "image": "miniature-pond.png",
+      "image": "fyp-site-aerial.webp",
       "link": "fyp.html",
       "visible": true
     },
